@@ -1,0 +1,31 @@
+name: Node.js CI
+
+on:
+  pull_request:
+    branches: [ "main" ] # Chỉ chạy khi có ai đó tạo Pull Request vào main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x] # Chạy thử trên cả Node 18 và 20
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Cài đặt Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        
+    - name: Cài đặt thư viện
+      run: npm ci # Giống npm install nhưng tốt hơn cho CI
+      
+    - name: Chạy Build (nếu có)
+      run: npm run build --if-present
+      
+    - name: Chạy Test
+      run: npm test
