@@ -1,0 +1,27 @@
+name: Demo Workflow Đầu Tiên # Tên hiển thị trên giao diện GitHub
+
+# 1. Trigger: Chạy khi có hành động push vào nhánh main
+on:
+  push:
+    branches: [ "main" ]
+
+# 2. Jobs: Danh sách các công việc cần làm
+jobs:
+  say-hello:
+    # Máy chủ để chạy job này (thường dùng ubuntu-latest cho nhẹ)
+    runs-on: ubuntu-latest
+
+    # Các bước thực hiện
+    steps:
+      # Bước 1: Checkout code (Lấy code từ repo về máy runner)
+      # Đây là một Action có sẵn do GitHub cung cấp
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Bước 2: Chạy một lệnh shell đơn giản
+      - name: In ra lời chào
+        run: echo "Xin chào, tôi là GitHub Actions!"
+
+      # Bước 3: Kiểm tra file trong thư mục
+      - name: Liệt kê file
+        run: ls -la
