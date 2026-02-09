@@ -3,6 +3,7 @@ name: Node.js CI
 on:
   pull_request:
     branches: [ "main" ] # Chỉ chạy khi có ai đó tạo Pull Request vào main
+  workflow_dispatch:
 
 jobs:
   build-and-test:
